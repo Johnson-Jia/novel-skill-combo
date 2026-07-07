@@ -42,6 +42,18 @@
 
 ## 前置依赖
 
+### 环境自检（先确认装好）
+
+| 依赖 | 用途 | 必需 |
+|---|---|---|
+| Claude Code | 主要运行环境 | ✅ 必需 |
+| Node.js ≥ 22 | skills CLI + oh-story 渲染 | ✅ 必需 |
+| Python 3 | chinese-novelist 字数校验；mobi 对标书转 txt | ✅ 必需 |
+| Anthropic 三档模型（Opus/Sonnet/Haiku） | oh-story 多 agent 分层 | ✅ 必需（Claude Code 默认即满足） |
+| FFmpeg、edge-tts | oh-story 音频相关 | ⬜ 可选（不影响写作流程） |
+
+### 两个前置 Skill
+
 本组合调度两个独立开源 Skill，需先分别安装：
 
 ```bash
@@ -52,19 +64,25 @@ npx skills add PenglongHuang/chinese-novelist-skill
 npx skills add worldwonderer/oh-story-claudecode
 ```
 
-两个 Skill 装到 `~/.claude/skills/`，名称不冲突，各自原项目归原作者维护，本组合不修改它们。
+装到 `~/.claude/skills/`，名称不冲突，各自原项目归原作者维护，本组合不修改它们。
 
-还需要：Claude Code、Python 3（chinese-novelist 字数脚本）、一本用户合法持有的同题材对标书（Stage 3 学文风用）。
+另外：Stage 3 学文风需要一本你**合法持有**的同题材对标书（txt/mobi/epub），自备。
 
 ---
 
-## 快速开始
+## 快速开始（Claude Code）
 
-1. 装好上面两个前置 Skill。
-2. 读 `novel-combo-workflow.md`（核心规范：6 Stage 流水线 + R1–R5 规则）。
-3. 在 Claude Code 里贴 `启动prompt.md` 的内容，按它引导从 Stage 0 推进。
+> 主要支持 **Claude Code**。Codex 见末尾「Codex 支持实验性」。
 
-启动 prompt 是**自包含的**——它会协调两个 Skill 分 Stage 推进，到三个必须人工卡点（setup 后新开会话 / chinese-novelist 独立目录 / mobi 对标书先转 txt）会停下叫你动手。
+1. **另建写作工作区，别在 clone 的项目里跑**。clone 下来的 `novel-skill-combo` 是规范库（只读 + 拷启动 prompt），写作要另建空目录：
+   ```bash
+   mkdir 我的小说 && cd 我的小说
+   ```
+2. 按上面「前置依赖」装好两个 Skill、确认环境自检通过。
+3. 在工作区目录启动 Claude Code，贴 `启动prompt.md` 的内容。
+4. 按它引导从 Stage 0 推进，到三个必须人工卡点（setup 后新开会话 / chinese-novelist 独立目录 / mobi 对标书先转 txt）动手。
+
+启动 prompt 是**自包含的**——它分 Stage 推进，每 Stage 完成停下汇报。规范细节见 `novel-combo-workflow.md`。
 
 ---
 
@@ -108,6 +126,19 @@ chinese-novelist 出初稿  →  /story-import 建工程  →  /story-long-analy
 - 题材偏中文网文/类型小说，不适配严肃纯文学。
 - oh-story 的多 agent 强依赖 Anthropic 三档模型（Opus/Sonnet/Haiku），用国产模型质量梯度会失配。
 - 两个前置 Skill 均社区/个人维护，版本迭代可能破坏衔接契约，以实际 SKILL.md 为准。
+
+---
+
+## Codex 支持实验性
+
+本组合**主要面向 Claude Code**。Codex CLI 上**不保证**跑通：
+
+- **oh-story 单用**：可能可行（oh-story 声明支持 Codex，自带 `generate-codex-agents.py` 适配）。
+- **chinese-novelist**：它的 SKILL.md 用了 Claude Code 特有 API（`AskUserQuestion`、子 Agent 派生、`TeamCreate`），Codex 无等价物，**Stage 1（极速初稿）可能跑不起来**。
+- **启动 prompt**：用 `/story-setup` 等 Claude Code slash 命令，Codex 命令体系不同，需改写。
+- **组合流程整体**：未在 Codex 实测验证。
+
+结论：Codex 上组合流程不保证；想只用 oh-story 做工程化精修可以试。欢迎在 issue 反馈 Codex 实跑结果，帮助明确边界。
 
 ---
 
