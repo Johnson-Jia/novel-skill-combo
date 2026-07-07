@@ -79,10 +79,20 @@ npx skills add worldwonderer/oh-story-claudecode
    mkdir 我的小说 && cd 我的小说
    ```
 2. 按上面「前置依赖」装好两个 Skill、确认环境自检通过。
-3. 在工作区目录启动 Claude Code，贴 `启动prompt.md` 的内容。
-4. 按它引导从 Stage 0 推进，到三个必须人工卡点（setup 后新开会话 / chinese-novelist 独立目录 / mobi 对标书先转 txt）动手。
+3. 在工作区目录启动 Claude Code：
+   ```bash
+   claude
+   ```
+4. 用编辑器打开 clone 下来的 `novel-skill-combo/启动prompt.md`，**复制全部内容**，粘进 Claude Code 对话框发送。
+5. 按它引导从 Stage 0 推进。三个必须人工卡点（setup 后新开会话 / chinese-novelist 独立目录 / mobi 对标书先转 txt）**到点时启动 prompt 会逐步告诉你具体怎么操作**，不用提前记。
 
 启动 prompt 是**自包含的**——它分 Stage 推进，每 Stage 完成停下汇报。规范细节见 `novel-combo-workflow.md`。
+
+**成稿在哪**：跑完后你的小说在 `{书名}/正文/第NN章_*.md`（每章一个文件）；设定 / 大纲 / 追踪 / 对标在同级目录。
+
+**要多久 / 多少钱**：Stage 1 出初稿几分钟到十几分钟（视章数）；全流程 Stage 0–6 视章数几十分钟到几小时。成本就是 Claude Code 的 API 用量或订阅额度，长篇比短篇多。
+
+**出错怎么办**：先查 `novel-combo-workflow.md` 第 7 节「异常处理」（常见现象 / 原因 / 处理表），还卡就提 issue。
 
 ---
 
