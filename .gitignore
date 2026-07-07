@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# 编辑器 / IDE
+.idea/
+.vscode/
+*.swp
+
+# 临时 / 备份
+*.tmp
+*.bak
+
+# Claude Code 本地配置（运行时生成，不入库）
+.claude/
+
+# 运行时工作区产物（小说工程、对标拆解等，用户本地生成）
+workspace/
+*.mobi
+*.epub
+拆文库/
+
+# Python
+__pycache__/
+*.pyc
