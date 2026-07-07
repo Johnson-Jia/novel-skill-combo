@@ -74,6 +74,5 @@ project/
 
 ## 5. 给 Johnson 的建议
 
-1. **修正规范文档 R1**（见出入 1）——要我改 `novel-combo-workflow.md` 吗？
-2. **视频素材**：这个实测 demo（28 文件、双 skill 衔接、3 章微缩初稿→完整工程+文风画像）天然适合做"组合方案实战"视频，可现场展示管道连通。
-3. **进阶实测**：若要验证 Stage 3（对标文风学习）和 Stage 4–6（去 AI 味/审查/续写），需补一本对标书原文 + 跑完整 oh-story（含 /story-setup + 新会话注册 agent）。
+1. **修正规范文档 R1**（见出入 1）——已修正 `novel-combo-workflow.md`。
+2. **进阶实测**：若要验证 Stage 3（对标文风学习）和 Stage 4–6（去 AI 味/审查/续写），需补一本对标书原文 + 跑完整 oh-story（含 /story-setup + 新会话注册 agent）。
